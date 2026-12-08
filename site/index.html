@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182e26">
+  <title>Inventario en conversación</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/sql-wasm.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="wordmark" href="./">Inventario<span> / </span>Chat</a>
+      <a href="https://github.com/GabrielaCohailaAlvaradoE/inventario-chat-sqlite">Ver código en GitHub ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Inventario en<br>conversación.</h1>
+      <p>Consulta existencias, registra productos y actualiza el stock escribiendo en español.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel conversation" aria-labelledby="conversation-title">
+        <header class="panel-head">
+          <h2 id="conversation-title">Conversación</h2>
+          <span id="status" role="status" data-loading="Iniciando SQLite">Iniciando SQLite</span>
+        </header>
+        <div id="chat" role="log" aria-label="Mensajes" tabindex="0"></div>
+        <form>
+          <label for="message">Tu mensaje</label>
+          <div class="compose">
+            <input id="message" maxlength="140" placeholder="¿Cuántos quedan de Lápiz?" autocomplete="off" required disabled>
+            <button id="send" disabled>Enviar <span aria-hidden="true">↑</span></button>
+          </div>
+        </form>
+      </section>
+      <aside class="side">
+        <section class="panel" aria-labelledby="inventory-title">
+          <header class="panel-head"><h2 id="inventory-title">Inventario actual</h2></header>
+          <div id="inventory"></div>
+          <p class="note">Datos de ejemplo. Los cambios se guardan en este navegador.</p>
+        </section>
+        <section class="examples" aria-labelledby="examples-title">
+          <h2 id="examples-title">Prueba una frase</h2>
+          <button type="button" data-example="Lista productos">Lista productos</button>
+          <button type="button" data-example="Productos con menos de 5 unidades">Productos con menos de 5 unidades</button>
+          <button type="button" data-example="Agrega 8 unidades de Borrador">Agrega 8 unidades de Borrador</button>
+          <button type="button" data-example="Actualiza Borrador a 3">Actualiza Borrador a 3</button>
+          <button type="button" data-example="Elimina Borrador">Elimina Borrador</button>
+        </section>
+      </aside>
+    </div>
+    <footer>Demostración académica · JavaScript y SQLite en WebAssembly</footer>
+  </main>
+</body>
+</html>
+
